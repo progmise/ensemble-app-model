@@ -18,7 +18,7 @@ kind: Application
 version: v2
 metadata:
   name: ensemble
-  version: 1.8.0
+  version: 1.9.0
 environments:
   - name: pre
     type: preproduction
@@ -73,11 +73,24 @@ components:
     repo: progmise/ensemble-api
     version: "0.3.3"
     rollback_version: "0.3.2"
-    needs: []
-    infra: [ensemble-api-pre, ensemble-api-pro]
+    needs: [ensemble-api-cm, ensemble-api-secrets]
   - name: ensemble-web
     repo: progmise/ensemble-web
     version: "1.7.3"
     rollback_version: "1.7.2"
-    needs: [ensemble-api]
-    infra: [ensemble-web-pre, ensemble-web-pro]
+    needs: [ensemble-api, ensemble-web-cm]
+  - name: ensemble-api-cm
+    repo: progmise/ensemble-api-cm
+    version: "0.1.0"
+    type: configmap
+    needs: []
+  - name: ensemble-api-secrets
+    repo: progmise/ensemble-api-secrets
+    version: "0.1.0"
+    type: secrets
+    needs: []
+  - name: ensemble-web-cm
+    repo: progmise/ensemble-web-cm
+    version: "0.1.0"
+    type: configmap
+    needs: []
