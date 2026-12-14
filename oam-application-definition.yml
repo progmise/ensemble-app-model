@@ -18,7 +18,7 @@ kind: Application
 version: v2
 metadata:
   name: ensemble
-  version: 1.7.2
+  version: 1.8.0
 environments:
   - name: pre
     type: preproduction
@@ -74,8 +74,10 @@ components:
     version: "0.3.3"
     rollback_version: "0.3.2"
     needs: []
+    infra: [ensemble-api-pre, ensemble-api-pro]
   - name: ensemble-web
     repo: progmise/ensemble-web
     version: "1.7.3"
     rollback_version: "1.7.2"
     needs: [ensemble-api]
+    infra: [ensemble-web-pre, ensemble-web-pro]
